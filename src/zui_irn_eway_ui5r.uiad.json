@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "An SAP Fiori application.",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "E Invoice & Eway Bill"
+  },
+  "ui5AppDetails": {
+    "appId": "zuiirneway"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_DAE4ECB32F002C6488E2B7F04CFF320E2E849DDC_TM",
+    "semanticObject": "IRNEWayApi",
+    "action": "Display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_DAE4ECB32F002C6488E2B7F04CFF320E2E849DDC_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "E Invoice & Eway Bill"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+projection;
+//strict ( 2 );
+
+define behavior for zc_billing_h alias BillingDoc
+{
+  //  use create;
+  //  use update;
+  //  use delete;
+
+
+  use create;
+  use update;
+
+  use action Generate_IRN;
+  use action Cancel_IRN;
+  use action Generate_EWAY;
+  use action Cancel_EWAY;
+  //  use action pdf;
+
+  //  field ( mandatory ) VehicleNo; // Makes field editable and mandatory
+
+  use association _items;
+}
+
+//define behavior for zc_billing_i //alias <alias_name>
+//{
+//  use association _header;
+//}

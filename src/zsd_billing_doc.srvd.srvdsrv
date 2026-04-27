@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for IRN and Ewaybill'
+define service Zsd_billing_doc {
+  expose zc_billing_h;
+  expose zc_billing_i;
+}

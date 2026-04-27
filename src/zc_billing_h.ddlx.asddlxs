@@ -1,0 +1,113 @@
+@Metadata.layer: #CORE
+
+@UI:{
+ headerInfo: {
+   typeName: 'Billing Doc',
+   typeNamePlural: 'Billing Documents',
+   title.value: 'BillingDocument'
+
+ }
+}
+
+annotate entity zc_billing_h with
+{
+
+  @UI.facet: [
+    {
+      id: 'BillingDoc',
+      label: 'Document',
+      type: #IDENTIFICATION_REFERENCE,
+      position: 10
+    },
+    {
+        id: 'Items',
+        label: 'Items',
+        type: #LINEITEM_REFERENCE,
+        position: 20,
+        targetElement: '_items'
+    }
+  ]
+
+  @UI.lineItem: [
+    { position: 10 },
+    { type: #FOR_ACTION, dataAction: 'Generate_IRN', label: 'Generate IRN', position: 200 },
+    { type: #FOR_ACTION, dataAction: 'Cancel_IRN', label: 'Cancel IRN', position: 210 },
+    { type: #FOR_ACTION, dataAction: 'Generate_EWAY', label: 'Generate EWay', position: 220 },
+    { type: #FOR_ACTION, dataAction: 'Cancel_EWAY', label: 'Cancel EWay', position: 230 }
+   ]
+  @EndUserText.label: 'Document Number'
+  @UI.selectionField: [{ position: 10 }]
+  BillingDocument;
+
+  @EndUserText.label: 'Billing Date'
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 20 }]
+  @UI.selectionField: [{ position: 20  }]
+  BillingDocumentDate;
+
+  @EndUserText.label: 'Sold to Party'
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 30 }]
+  SoldToParty;
+
+  @EndUserText.label: 'Currency'
+  @UI.lineItem: [{ position: 50 }]
+  @UI.identification: [{ position: 40 }]
+  TransactionCurrency;
+
+  @EndUserText.label: 'Total Amt'
+  @UI.lineItem: [{ position: 60 }]
+  @UI.identification: [{ position: 50 }]
+  TotalNetAmount;
+
+  @EndUserText.label: 'IRN'
+  @UI.lineItem: [{ position: 70 }]
+  @UI.identification: [{ position: 60 }]
+  Irn;
+
+  @EndUserText.label: 'Eway Bill No'
+  @UI.lineItem: [{ position: 80 }]
+  @UI.identification: [{ position: 70 }]
+  EwayBillNo;
+
+  @EndUserText.label: 'IRN status'
+  @UI.lineItem: [{ position: 90   , criticality: 'IRNStatusCritic'  }]
+  @UI.identification: [{ position: 80 }]
+  IrnStatus;
+
+  @EndUserText.label: 'Eway Status'
+  @UI.lineItem: [{ position: 100 , criticality: 'EWayStatusCritic' }]
+  @UI.identification: [{ position: 90 }]
+  EwayStatus;
+
+  @EndUserText.label: 'PDF IRN'
+  @UI.lineItem: [{ position: 110 }]
+  @UI.identification: [{ position: 100 }]
+  pdf_irn;
+
+  @EndUserText.label: 'PDF EwayBill'
+  @UI.lineItem: [{ position: 120 }]
+  @UI.identification: [{ position: 110 }]
+  attachment;
+
+  @EndUserText.label: 'Created By'
+  @UI.lineItem: [{ position: 130 }]
+  @UI.identification: [{ position: 120 }]
+  CreatedBy;
+
+  @EndUserText.label: 'Created On'
+  @UI.lineItem: [{ position: 140 }]
+  @UI.identification: [{ position: 130 }]
+  CreatedOn;
+
+  @EndUserText.label: 'IRN Cancelled Reason'
+  @UI.lineItem: [{ position: 150 }]
+  @UI.identification: [{ position: 140 }]
+  cac_irn_rea;
+
+  @EndUserText.label: 'Eway cancelled Reason'
+  @UI.lineItem: [{ position: 160 }]
+  @UI.identification: [{ position: 150 }]
+  cac_ew_rea;
+
+}

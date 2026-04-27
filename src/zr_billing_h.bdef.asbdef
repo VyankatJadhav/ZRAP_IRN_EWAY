@@ -1,0 +1,70 @@
+managed implementation in class zbp_c_billing_h unique;
+//strict ( 2 );
+
+define behavior for zR_billing_h
+persistent table zirn_eway_data
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+
+  action Generate_IRN result [0..*] $self;
+  action Cancel_IRN parameter zi_input_cancel result [0..*] $self;
+
+  action Generate_EWAY parameter zi_input_field result [0..*] $self;
+  action Cancel_EWAY parameter zi_input_cancel result [0..*] $self;
+  //  action pdf result [1] $self; //zi_download_file
+
+
+
+  //  field ( readonly : update )
+  //  BillingDocument,
+  //  BillingDocumentDate,
+  //  SoldToParty,
+  //  TotalNetAmount,
+  //  BillingDoc,
+  //  CreatedBy,
+  //  CreatedOn,
+  //  Irn,
+  //  IrnStatus,
+  //  EwayBillNo,
+  //  EwayStatus,
+  //  signedInv,
+  //  signedQr;
+
+
+  association _items { create; }
+
+  mapping for zirn_eway_data
+    {
+      BillingDoc  = billing_doc; // Ensure this is your table's key
+      Irn         = irn;
+      EwayBillNo  = eway_bill_no;
+      IrnStatus   = irn_status;
+      EwayStatus  = eway_status;
+      CreatedBy   = created_by;
+      CreatedOn   = created_on;
+      VehicleNo   = vehicle_no;
+      Gst         = gst;
+      signedInv   = signed_inv;
+      signedQr    = signed_qr;
+      cac_ew_rea  = cancel_eway_rea;
+      cac_irn_rea = cancel_irn_rea;
+      attachment  = pdf_file;
+      pdf_irn     = pdf_irn;
+    }
+
+}
+
+define behavior for zR_billing_i //alias <alias_name>
+persistent table zr_billing_i
+lock dependent by _header
+authorization dependent by _header
+//etag master BillingDocument
+{
+  update;
+  delete;
+  field ( readonly ) BillingDocument, BillingDocumentItem;
+  association _header;
+}
